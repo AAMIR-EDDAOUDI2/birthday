@@ -118,7 +118,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px;
+      padding: 24px 20px;
       text-align: center;
       opacity: 0;
       pointer-events: none;
@@ -203,6 +203,38 @@
     .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 34px rgba(255, 92, 147, 0.62); }
     .btn:active { transform: translateY(1px) scale(0.96); }
 
+    .btn-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 5;
+    }
+    .btn-actions .btn { margin-top: 0; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 194, 217, 0.34);
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s var(--ease-spring), color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-ghost:hover {
+      color: #fff4f8;
+      border-color: rgba(255, 92, 147, 0.72);
+      background: rgba(255, 92, 147, 0.16);
+      transform: scale(1.03);
+    }
+    .btn-ghost:active { transform: scale(0.95); }
+
     .btn-glow {
       background: linear-gradient(135deg, #f9e1a0 0%, #ff8cb8 100%);
       color: #2b0b18;
@@ -241,9 +273,9 @@
     }
 
     .top-card-gif {
-      width: 138px;
-      height: 138px;
-      margin: 0 auto 8px;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 6px;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -264,7 +296,7 @@
       position: relative;
       width: 274px;
       height: 186px;
-      margin: 26px auto 4px;
+      margin: 22px auto 4px;
       cursor: pointer;
     }
     .env-back {
@@ -354,6 +386,59 @@
     .peek-right { top: 8px; right: -42px; transform: translateX(20px) rotate(22deg) scale(0.4); }
     .envelope-stage.open .peek-left { opacity: 1; transform: translateX(0) rotate(-14deg) scale(1); transition-delay: 0.24s; }
     .envelope-stage.open .peek-right { opacity: 1; transform: translateX(0) rotate(12deg) scale(1); transition-delay: 0.34s; }
+
+    .meme-frame {
+      position: relative;
+      width: min(320px, 88vw);
+      aspect-ratio: 320 / 220;
+      margin: 18px auto 8px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 158, 194, 0.55);
+      box-shadow: 0 22px 48px rgba(255, 92, 147, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.06);
+      background: #1d0a13;
+    }
+    .scene.active .meme-frame { animation: memeShake 0.55s ease; }
+    @keyframes memeShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-2.5deg) scale(1.03); }
+      40% { transform: rotate(2.5deg) scale(1.03); }
+      60% { transform: rotate(-1.4deg) scale(1.01); }
+      80% { transform: rotate(1.2deg) scale(1); }
+    }
+    .meme-svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .meme-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .meme-photo.loaded { opacity: 1; }
+    .meme-frame.has-photo .meme-svg-fallback { opacity: 0; }
+    .meme-caption {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: clamp(0.95rem, 4vw, 1.18rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 1.2px #12060c;
+      text-shadow: 0 2px 0 #12060c, 0 -2px 0 #12060c, 2px 0 0 #12060c, -2px 0 0 #12060c, 0 4px 12px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      z-index: 3;
+      line-height: 1.1;
+    }
+    .meme-top { top: 10px; }
+    .meme-bottom { bottom: 10px; }
 
     .star-field { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .star {
@@ -699,6 +784,12 @@
       animation: float 3.4s ease-in-out infinite;
     }
 
+    @media (max-height: 750px) {
+      .top-card-gif { width: 102px; height: 102px; margin-bottom: 4px; }
+      .envelope-stage { margin-top: 14px; }
+      .btn-actions { margin-top: 14px; gap: 8px; }
+    }
+
     @media (max-width: 480px) {
       .hide-xs { display: none; }
       .env-peek { width: 64px; height: 64px; }
@@ -832,7 +923,64 @@
       <svg class="env-peek peek-right"><use href="#butterfly"/></svg>
     </div>
 
-    <button class="btn reveal d4" id="btn-open">Open your surprise</button>
+    <div class="btn-actions reveal d4">
+      <button class="btn" id="btn-open">Open your surprise</button>
+      <button class="btn-ghost" id="btn-no">No, thanks</button>
+    </div>
+  </section>
+
+  <section class="scene" id="scene-no">
+    <svg class="floating-sparkle" style="top:15%;left:14%;width:26px;height:26px;animation-delay:0.2s;"><use href="#sparkle-star"/></svg>
+    <svg class="floating-sparkle" style="bottom:18%;right:14%;width:24px;height:24px;animation-delay:0.9s;"><use href="#sparkle-star"/></svg>
+
+    <div class="eyebrow reveal d1">error 404: audacity found</div>
+    <h2 class="reveal d2">Get <span class="accent-italic">back.</span></h2>
+
+    <div class="meme-frame reveal d3" id="meme-frame">
+      <svg class="meme-svg-fallback" viewBox="0 0 320 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="meme-spot" cx="50%" cy="56%" r="58%">
+            <stop offset="0%" stop-color="#692342"/>
+            <stop offset="68%" stop-color="#2b0f1c"/>
+            <stop offset="100%" stop-color="#14060d"/>
+          </radialGradient>
+          <linearGradient id="meme-fur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff8fa"/>
+            <stop offset="52%" stop-color="#f5e6ec"/>
+            <stop offset="100%" stop-color="#dfc4cf"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="220" fill="url(#meme-spot)"/>
+        <text x="58" y="92" fill="#ff9ec2" font-family="Impact, Arial Black, sans-serif" font-size="22" opacity="0.85" transform="rotate(-14 58 92)">??</text>
+        <text x="242" y="96" fill="#ff9ec2" font-family="Impact, Arial Black, sans-serif" font-size="20" opacity="0.85" transform="rotate(14 242 96)">?</text>
+        <path d="M98 112 L88 54 Q110 66 130 84 Z" fill="url(#meme-fur)" stroke="#e5c8d3" stroke-width="2"/>
+        <path d="M101 99 L95 66 Q111 73 121 86 Z" fill="#f29cb8" opacity="0.72"/>
+        <path d="M222 112 L232 54 Q210 66 190 84 Z" fill="url(#meme-fur)" stroke="#e5c8d3" stroke-width="2"/>
+        <path d="M219 99 L225 66 Q209 73 199 86 Z" fill="#f29cb8" opacity="0.72"/>
+        <path d="M82 220 Q88 156 126 144 L194 144 Q232 156 238 220 Z" fill="url(#meme-fur)"/>
+        <ellipse cx="160" cy="116" rx="68" ry="50" fill="url(#meme-fur)"/>
+        <ellipse cx="132" cy="110" rx="14" ry="8" fill="#fffdf9" stroke="#2d1320" stroke-width="2"/>
+        <circle cx="139" cy="110" r="5" fill="#1a0912"/>
+        <circle cx="141" cy="108" r="1.5" fill="#fff"/>
+        <path d="M116 108 Q132 100 148 109 L148 97 L116 97 Z" fill="#f5e6ec"/>
+        <line x1="117" y1="108" x2="147" y2="105" stroke="#2d1320" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="188" cy="110" rx="14" ry="8" fill="#fffdf9" stroke="#2d1320" stroke-width="2"/>
+        <circle cx="195" cy="110" r="5" fill="#1a0912"/>
+        <circle cx="197" cy="108" r="1.5" fill="#fff"/>
+        <path d="M172 109 Q188 100 204 108 L204 97 L172 97 Z" fill="#f5e6ec"/>
+        <line x1="173" y1="105" x2="203" y2="108" stroke="#2d1320" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M154 122 L166 122 L160 128 Z" fill="#ff7aa8"/>
+        <path d="M148 138 Q160 132 172 138" fill="none" stroke="#3b1d2b" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M108 122 L76 118 M108 128 L74 130 M110 134 L78 142" stroke="#d5bcc6" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M212 122 L244 118 M212 128 L246 130 M210 134 L242 142" stroke="#d5bcc6" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <img class="meme-photo" id="no-meme-img" alt="Get back meme" />
+      <div class="meme-caption meme-top">OH, YOU REALLY CLICKED "NO"?</div>
+      <div class="meme-caption meme-bottom">GET BACK. RIGHT NOW.</div>
+    </div>
+
+    <p class="subtitle reveal d3" id="no-sub">Nice try, Nouhaila. That button was a trap. Messi wouldn't have clicked it.</p>
+    <button class="btn reveal d4" id="btn-back">&larr; Okay fine, get back</button>
   </section>
 
   <section class="scene" id="scene-2">
@@ -1140,6 +1288,7 @@
       name: "Nouhaila",
       date: "27 December",
       catGif: "gif.gif",
+      noMeme: "no-meme.gif",
       cards: {
         porsche: "https://m.media-amazon.com/images/I/61OO2aO7ZPL._AC_UF1000,1000_QL80_.jpg",
         horses: "https://www.rbst.org.uk/wp-content/uploads/2025/11/Shire-Horses-Amos-Letty-Loki-May-Kat-Ives-enquiries-17.9.25.png",
@@ -1172,6 +1321,22 @@
       }
     });
     catGif.src = gifCandidates[0];
+
+    const noMemeImg = document.getElementById('no-meme-img');
+    const noMemeFrame = document.getElementById('meme-frame');
+    const noMemeCandidates = [...new Set([CONFIG.noMeme, 'no-meme.gif', 'no-meme.jpg', 'no-meme.png', 'no-meme.webp'])];
+    let noMemeTry = 0;
+    noMemeImg.addEventListener('load', () => {
+      noMemeImg.classList.add('loaded');
+      noMemeFrame.classList.add('has-photo');
+    });
+    noMemeImg.addEventListener('error', () => {
+      noMemeTry++;
+      if (noMemeTry < noMemeCandidates.length) {
+        noMemeImg.src = noMemeCandidates[noMemeTry];
+      }
+    });
+    noMemeImg.src = noMemeCandidates[0];
 
     const letterBody = document.getElementById('letter-body');
     CONFIG.letterParagraphs.forEach((text, i) => {
@@ -1229,10 +1394,10 @@
       starField.appendChild(s);
     }
 
-    function goTo(num) {
+    function goTo(id) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
-      document.getElementById(`scene-${num}`).classList.add('active');
-      if (num === 3 || num === 8) burstConfetti(120);
+      document.getElementById(`scene-${id}`).classList.add('active');
+      if (id === 3 || id === 8) burstConfetti(120);
     }
 
     document.getElementById('btn-open').addEventListener('click', () => {
@@ -1241,6 +1406,28 @@
       env.classList.add('open');
       setTimeout(() => goTo(2), 1700);
     });
+
+    const btnNo = document.getElementById('btn-no');
+    const noSub = document.getElementById('no-sub');
+    const noLines = [
+      "Nice try, Nouhaila. That button was a trap. Messi wouldn't have clicked it.",
+      "Again? Keep clicking No and the rose Porsche turns into a bicycle.",
+      "Okay that's pure stubbornness now. Go open the envelope already.",
+      "I'm literally shrinking the No button. Accept your birthday surprise."
+    ];
+    let noClicks = 0;
+
+    btnNo.addEventListener('click', () => {
+      if (document.getElementById('envelope').classList.contains('open')) return;
+      noSub.textContent = noLines[Math.min(noClicks, noLines.length - 1)];
+      noClicks++;
+      if (noClicks >= 2) {
+        btnNo.style.transform = `scale(${Math.max(0.76, 1 - (noClicks - 1) * 0.08)})`;
+      }
+      goTo('no');
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => goTo(1));
 
     document.getElementById('btn-lights').addEventListener('click', function () {
       const rect = this.getBoundingClientRect();
