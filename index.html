@@ -6,7 +6,7 @@
   <title>For Nouhaila — 27 December</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #12060c;
@@ -117,7 +117,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 24px 20px;
       text-align: center;
       opacity: 0;
@@ -125,7 +125,19 @@
       transform: scale(1.03);
       transition: opacity 0.6s ease, transform 0.7s var(--ease-spring);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       z-index: 1;
+    }
+    .scene::before {
+      content: '';
+      flex: 1 0 12px;
+    }
+    .scene::after {
+      content: '';
+      flex: 1 0 28px;
+    }
+    .scene > * {
+      flex-shrink: 0;
     }
     .scene.active { opacity: 1; pointer-events: auto; transform: scale(1); z-index: 10; }
 
@@ -387,24 +399,54 @@
     .envelope-stage.open .peek-left { opacity: 1; transform: translateX(0) rotate(-14deg) scale(1); transition-delay: 0.24s; }
     .envelope-stage.open .peek-right { opacity: 1; transform: translateX(0) rotate(12deg) scale(1); transition-delay: 0.34s; }
 
-    .meme-frame {
-      position: relative;
-      width: min(320px, 88vw);
-      aspect-ratio: 320 / 220;
-      margin: 18px auto 8px;
+    #scene-no .eyebrow {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 14px rgba(255, 92, 147, 0.6);
+    }
+    #scene-no .subtitle {
+      background: rgba(18, 6, 12, 0.76);
+      border: 1px solid rgba(255, 158, 194, 0.28);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-top: 8px;
+      color: #fff4f8;
+      backdrop-filter: blur(6px);
+      text-shadow: none;
+    }
+    .meme-card {
+      width: min(324px, 88vw);
+      margin: 16px auto 10px;
       border-radius: 16px;
       overflow: hidden;
-      border: 2px solid rgba(255, 158, 194, 0.55);
+      border: 2px solid rgba(255, 158, 194, 0.62);
       box-shadow: 0 22px 48px rgba(255, 92, 147, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.06);
       background: #1d0a13;
     }
-    .scene.active .meme-frame { animation: memeShake 0.55s ease; }
+    .scene.active .meme-card { animation: memeShake 0.55s ease; }
     @keyframes memeShake {
       0%, 100% { transform: rotate(0deg) scale(1); }
       20% { transform: rotate(-2.5deg) scale(1.03); }
       40% { transform: rotate(2.5deg) scale(1.03); }
       60% { transform: rotate(-1.4deg) scale(1.01); }
       80% { transform: rotate(1.2deg) scale(1); }
+    }
+    .meme-banner {
+      background: #1d0a13;
+      color: #fff4f8;
+      padding: 10px 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(0.86rem, 3.6vw, 0.98rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      border-bottom: 1px solid rgba(255, 158, 194, 0.26);
+    }
+    .meme-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #1d0a13;
+      overflow: hidden;
     }
     .meme-svg-fallback {
       width: 100%;
@@ -416,29 +458,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       opacity: 0;
       transition: opacity 0.35s ease;
     }
     .meme-photo.loaded { opacity: 1; }
     .meme-frame.has-photo .meme-svg-fallback { opacity: 0; }
-    .meme-caption {
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      font-family: Impact, 'Arial Black', sans-serif;
-      font-size: clamp(0.95rem, 4vw, 1.18rem);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #ffffff;
-      -webkit-text-stroke: 1.2px #12060c;
-      text-shadow: 0 2px 0 #12060c, 0 -2px 0 #12060c, 2px 0 0 #12060c, -2px 0 0 #12060c, 0 4px 12px rgba(0, 0, 0, 0.75);
-      pointer-events: none;
-      z-index: 3;
-      line-height: 1.1;
-    }
-    .meme-top { top: 10px; }
-    .meme-bottom { bottom: 10px; }
 
     .star-field { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .star {
@@ -727,6 +752,7 @@
       text-align: left;
       box-shadow: 0 22px 48px rgba(190, 45, 98, 0.2);
       max-height: 64vh;
+      max-height: 64dvh;
       overflow-y: auto;
       border: 1.5px solid rgba(229, 184, 105, 0.48);
       color: #2c1e24;
@@ -766,13 +792,14 @@
     }
     .letter-card p { font-size: 0.96rem; line-height: 1.74; color: #4a333c; margin-bottom: 12px; }
     .letter-card .dropcap::first-letter {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.75rem;
+      font-family: 'UnifrakturMaguntia', 'Old English Text MT', Georgia, serif;
+      font-size: 3.45rem;
+      font-weight: 400;
       float: left;
-      line-height: 0.85;
-      padding-right: 8px;
-      color: #d8316d;
-      font-weight: 700;
+      line-height: 0.82;
+      padding: 4px 10px 0 0;
+      color: #c92d65;
+      text-shadow: 1.5px 1.5px 0 rgba(229, 184, 105, 0.55);
     }
     .letter-sig { font-family: 'Caveat', cursive; font-size: 1.58rem; color: #c92d65; text-align: right; margin-top: 10px; }
 
@@ -940,47 +967,48 @@
     <div class="eyebrow reveal d1">error 404: audacity found</div>
     <h2 class="reveal d2">Get <span class="accent-italic">back.</span></h2>
 
-    <div class="meme-frame reveal d3" id="meme-frame">
-      <svg class="meme-svg-fallback" viewBox="0 0 320 220" aria-hidden="true">
-        <defs>
-          <radialGradient id="meme-spot" cx="50%" cy="56%" r="58%">
-            <stop offset="0%" stop-color="#692342"/>
-            <stop offset="68%" stop-color="#2b0f1c"/>
-            <stop offset="100%" stop-color="#14060d"/>
-          </radialGradient>
-          <linearGradient id="meme-fur" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff8fa"/>
-            <stop offset="52%" stop-color="#f5e6ec"/>
-            <stop offset="100%" stop-color="#dfc4cf"/>
-          </linearGradient>
-        </defs>
-        <rect width="320" height="220" fill="url(#meme-spot)"/>
-        <text x="58" y="92" fill="#ff9ec2" font-family="Impact, Arial Black, sans-serif" font-size="22" opacity="0.85" transform="rotate(-14 58 92)">??</text>
-        <text x="242" y="96" fill="#ff9ec2" font-family="Impact, Arial Black, sans-serif" font-size="20" opacity="0.85" transform="rotate(14 242 96)">?</text>
-        <path d="M98 112 L88 54 Q110 66 130 84 Z" fill="url(#meme-fur)" stroke="#e5c8d3" stroke-width="2"/>
-        <path d="M101 99 L95 66 Q111 73 121 86 Z" fill="#f29cb8" opacity="0.72"/>
-        <path d="M222 112 L232 54 Q210 66 190 84 Z" fill="url(#meme-fur)" stroke="#e5c8d3" stroke-width="2"/>
-        <path d="M219 99 L225 66 Q209 73 199 86 Z" fill="#f29cb8" opacity="0.72"/>
-        <path d="M82 220 Q88 156 126 144 L194 144 Q232 156 238 220 Z" fill="url(#meme-fur)"/>
-        <ellipse cx="160" cy="116" rx="68" ry="50" fill="url(#meme-fur)"/>
-        <ellipse cx="132" cy="110" rx="14" ry="8" fill="#fffdf9" stroke="#2d1320" stroke-width="2"/>
-        <circle cx="139" cy="110" r="5" fill="#1a0912"/>
-        <circle cx="141" cy="108" r="1.5" fill="#fff"/>
-        <path d="M116 108 Q132 100 148 109 L148 97 L116 97 Z" fill="#f5e6ec"/>
-        <line x1="117" y1="108" x2="147" y2="105" stroke="#2d1320" stroke-width="3.2" stroke-linecap="round"/>
-        <ellipse cx="188" cy="110" rx="14" ry="8" fill="#fffdf9" stroke="#2d1320" stroke-width="2"/>
-        <circle cx="195" cy="110" r="5" fill="#1a0912"/>
-        <circle cx="197" cy="108" r="1.5" fill="#fff"/>
-        <path d="M172 109 Q188 100 204 108 L204 97 L172 97 Z" fill="#f5e6ec"/>
-        <line x1="173" y1="105" x2="203" y2="108" stroke="#2d1320" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M154 122 L166 122 L160 128 Z" fill="#ff7aa8"/>
-        <path d="M148 138 Q160 132 172 138" fill="none" stroke="#3b1d2b" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M108 122 L76 118 M108 128 L74 130 M110 134 L78 142" stroke="#d5bcc6" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M212 122 L244 118 M212 128 L246 130 M210 134 L242 142" stroke="#d5bcc6" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <img class="meme-photo" id="no-meme-img" alt="Get back meme" />
-      <div class="meme-caption meme-top">OH, YOU REALLY CLICKED "NO"?</div>
-      <div class="meme-caption meme-bottom">GET BACK. RIGHT NOW.</div>
+    <div class="meme-card reveal d3">
+      <div class="meme-banner">OH, YOU REALLY CLICKED "NO"?</div>
+      <div class="meme-frame" id="meme-frame">
+        <svg class="meme-svg-fallback" viewBox="0 0 320 240" aria-hidden="true">
+          <defs>
+            <radialGradient id="meme-spot" cx="50%" cy="56%" r="58%">
+              <stop offset="0%" stop-color="#692342"/>
+              <stop offset="68%" stop-color="#2b0f1c"/>
+              <stop offset="100%" stop-color="#14060d"/>
+            </radialGradient>
+            <linearGradient id="meme-fur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff8fa"/>
+              <stop offset="52%" stop-color="#f5e6ec"/>
+              <stop offset="100%" stop-color="#dfc4cf"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="240" fill="url(#meme-spot)"/>
+          <text x="58" y="96" fill="#ff9ec2" font-family="Impact, Arial Black, sans-serif" font-size="22" opacity="0.85" transform="rotate(-14 58 96)">??</text>
+          <text x="242" y="100" fill="#ff9ec2" font-family="Impact, Arial Black, sans-serif" font-size="20" opacity="0.85" transform="rotate(14 242 100)">?</text>
+          <path d="M98 118 L88 60 Q110 72 130 90 Z" fill="url(#meme-fur)" stroke="#e5c8d3" stroke-width="2"/>
+          <path d="M101 105 L95 72 Q111 79 121 92 Z" fill="#f29cb8" opacity="0.72"/>
+          <path d="M222 118 L232 60 Q210 72 190 90 Z" fill="url(#meme-fur)" stroke="#e5c8d3" stroke-width="2"/>
+          <path d="M219 105 L225 72 Q209 79 199 92 Z" fill="#f29cb8" opacity="0.72"/>
+          <path d="M82 240 Q88 164 126 152 L194 152 Q232 164 238 240 Z" fill="url(#meme-fur)"/>
+          <ellipse cx="160" cy="122" rx="68" ry="50" fill="url(#meme-fur)"/>
+          <ellipse cx="132" cy="116" rx="14" ry="8" fill="#fffdf9" stroke="#2d1320" stroke-width="2"/>
+          <circle cx="139" cy="116" r="5" fill="#1a0912"/>
+          <circle cx="141" cy="114" r="1.5" fill="#fff"/>
+          <path d="M116 114 Q132 106 148 115 L148 103 L116 103 Z" fill="#f5e6ec"/>
+          <line x1="117" y1="114" x2="147" y2="111" stroke="#2d1320" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="188" cy="116" rx="14" ry="8" fill="#fffdf9" stroke="#2d1320" stroke-width="2"/>
+          <circle cx="195" cy="116" r="5" fill="#1a0912"/>
+          <circle cx="197" cy="114" r="1.5" fill="#fff"/>
+          <path d="M172 115 Q188 106 204 114 L204 103 L172 103 Z" fill="#f5e6ec"/>
+          <line x1="173" y1="111" x2="203" y2="114" stroke="#2d1320" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M154 128 L166 128 L160 134 Z" fill="#ff7aa8"/>
+          <path d="M148 144 Q160 138 172 144" fill="none" stroke="#3b1d2b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M108 128 L76 124 M108 134 L74 136 M110 140 L78 148" stroke="#d5bcc6" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M212 128 L244 124 M212 134 L246 136 M210 140 L242 148" stroke="#d5bcc6" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <img class="meme-photo" id="no-meme-img" alt="Get back meme" />
+      </div>
     </div>
 
     <p class="subtitle reveal d3" id="no-sub">Nice try, Nouhaila. That button was a trap. Messi wouldn't have clicked it.</p>
@@ -1399,7 +1427,9 @@
 
     function goTo(id) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
-      document.getElementById(`scene-${id}`).classList.add('active');
+      const target = document.getElementById(`scene-${id}`);
+      target.scrollTop = 0;
+      target.classList.add('active');
       if (id === 3 || id === 8) burstConfetti(120);
     }
 
